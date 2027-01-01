@@ -1819,9 +1819,10 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     tiles.forEach(function (t) { html += '<div class="stat-tile"><div class="stat-num">' + t.n + '</div><div class="stat-label">' + t.l + '</div></div>'; });
     html += '</div>';
 
-    // applications per day, from the beginning of August through today (by createdAt)
+    // applications per day, from the beginning of August 2026 through today (by createdAt)
+    // NOTE: year is fixed to 2026 (tracking start); using the current year breaks the grid after a year rollover.
     var CH = 110, todayStart = new Date(); todayStart.setHours(0, 0, 0, 0);
-    var augStart = new Date(todayStart.getFullYear(), 7, 1); augStart.setHours(0, 0, 0, 0);
+    var augStart = new Date(2026, 7, 1); augStart.setHours(0, 0, 0, 0);
     var DAYS = Math.max(1, Math.round((todayStart.getTime() - augStart.getTime()) / 86400000) + 1);
     var counts = []; for (var z = 0; z < DAYS; z++) counts.push(0);
     cards.forEach(function (c) {
